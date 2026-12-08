@@ -1,0 +1,8 @@
+title: Manuscript Assessment: What It Is, Why It Matters, and When You Need One
+image: manuscript-assessment.jpg
+alt: A woman in a red tweed jacket at a white desk, pen in hand, working through a stack of printed pages.
+standfirst: You've finished your draft, but is it working? Here's what a manuscript assessment covers, why it's worth it, when to get one, and who it's for.
+category: Editing
+date: 2026-12-08
+cta-label: Explore editorial services
+cta-href: /editorial
