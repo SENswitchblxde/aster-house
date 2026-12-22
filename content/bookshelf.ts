@@ -77,3 +77,19 @@ const isReady = (b: ShelfBook) => Boolean(b.cover && b.buyUrl);
 export const bookshelf = shelf.filter(
   (b) => isReady(b) || process.env.NODE_ENV !== 'production',
 );
+
+/** Reviews from authors, in their own words. Only add text the author has written or approved. */
+export type AuthorReview = { paragraphs: string[]; name: string; book: string };
+
+export const authorReviews: AuthorReview[] = [
+  {
+    name: 'EPK Sandeep',
+    book: 'Relative Truths: A One-to-One Experiment in a Joint Family',
+    paragraphs: [
+      'As a debut author, I had many doubts about turning my manuscript into a publishable book. Working with Sheeba and Aster House was a wonderful experience.',
+      'What I appreciated most was that Sheeba understood the central theme of my book and helped me improve the storytelling without compromising my original voice. Her constructive feedback, attention to detail, patience and professional guidance gave me greater confidence as an author.',
+      'Her support continued even after publication, which I truly appreciate.',
+      'I would happily recommend Aster House to aspiring authors looking for thoughtful and professional editorial guidance.',
+    ],
+  },
+];
