@@ -1,0 +1,67 @@
+import type { Metadata } from 'next';
+import Container from '@/components/Container';
+import Reveal from '@/components/Reveal';
+import PageHero from '@/components/PageHero';
+import ShelfEntry from '@/components/ShelfEntry';
+import CTASection from '@/components/CTASection';
+import { bookshelf } from '@/content/bookshelf';
+
+export const metadata: Metadata = {
+  title: 'Our Bookshelf: books we’ve helped make',
+  description:
+    'A growing collection of titles Aster House Books has had the pleasure of helping bring into the world.',
+  alternates: { canonical: '/our-bookshelf' },
+};
+
+export default function OurBookshelfPage() {
+  return (
+    <>
+      <PageHero
+        eyebrow="Our Bookshelf"
+        title="Books We’ve Helped Make"
+        lede={
+          <p>
+            Not every book we work on carries the Aster House Books imprint. And we’re just as proud
+            of those that don’t.
+          </p>
+        }
+      >
+        <div className="-mt-5 max-w-measure space-y-6 font-text text-body text-ink-soft">
+          <p>
+            We work with authors and publishers at different stages of the publishing journey, from
+            shaping early manuscript drafts to refining the writing, designing pages and preparing
+            books for print and digital publication.
+          </p>
+          <p>
+            Here’s a growing collection of titles we’ve had the pleasure of helping bring into the
+            world.
+          </p>
+        </div>
+      </PageHero>
+
+      <section className="py-20 sm:py-28">
+        <Container>
+          <div className="grid gap-x-20 gap-y-20 sm:gap-y-28 lg:grid-cols-2 xl:gap-x-28">
+            {bookshelf.map((book, i) => {
+              /* An odd book out takes the full row instead of leaving a gap. */
+              const wide = i === bookshelf.length - 1 && i % 2 === 0;
+              return (
+                <Reveal key={book.slug} delay={(i % 2) * 90} className={wide ? 'lg:col-span-2' : ''}>
+                  <ShelfEntry book={book} wide={wide} />
+                </Reveal>
+              );
+            })}
+          </div>
+        </Container>
+      </section>
+
+      <CTASection
+        eyebrow=""
+        title="Working on a book of your own?"
+        body="Whether you need an experienced editorial eye or a team to take your manuscript through production, we’d love to hear from you."
+        cta={{ label: "Let's Talk About Your Book", href: '/start-your-book' }}
+        bookSlug=""
+      />
+    </>
+  );
+}

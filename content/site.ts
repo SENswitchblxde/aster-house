@@ -12,6 +12,7 @@ export const nav = [
   { label: 'Ghostwriting', href: '/ghostwriting' },
   { label: 'Editorial', href: '/editorial' },
   { label: 'Books', href: '/books' },
+  { label: 'Our Bookshelf', href: '/our-bookshelf' },
   { label: 'Journal', href: '/journal' },
   { label: 'About', href: '/about' },
 ] as const;
@@ -25,6 +26,7 @@ export const footerNav = {
   ],
   house: [
     { label: 'Books', href: '/books' },
+    { label: 'Our Bookshelf', href: '/our-bookshelf' },
     { label: 'Journal', href: '/journal' },
     { label: 'About', href: '/about' },
     { label: 'FAQ', href: '/faq' },

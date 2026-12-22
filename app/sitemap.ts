@@ -16,6 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/editorial',
     '/create',
     '/books',
+    '/our-bookshelf',
     '/journal',
     '/about',
     '/faq',

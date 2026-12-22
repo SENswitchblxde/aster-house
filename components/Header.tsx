@@ -81,13 +81,13 @@ export default function Header() {
           <Wordmark className="text-[1.02rem] sm:text-[1.15rem]" />
         </Link>
 
-        <nav aria-label="Primary" className="hidden items-center gap-9 lg:flex">
+        <nav aria-label="Primary" className="hidden items-center gap-6 min-[1140px]:flex xl:gap-9">
           {nav.map((item) => (
             <Link
               key={item.href}
               href={item.href}
               aria-current={isActive(item.href) ? 'page' : undefined}
-              className={`relative font-text text-[0.8rem] tracking-[0.02em] transition-colors duration-300 ${
+              className={`relative whitespace-nowrap font-text text-[0.8rem] tracking-[0.02em] transition-colors duration-300 ${
                 isActive(item.href)
                   ? 'text-burgundy'
                   : 'text-ink-soft hover:text-ink'
@@ -107,7 +107,7 @@ export default function Header() {
         <div className="flex items-center gap-4">
           <Link
             href="/start-your-book"
-            className="hidden bg-burgundy px-6 py-3.5 font-text text-[0.7rem] font-medium uppercase tracking-[0.16em] text-paper-light transition-all duration-300 ease-editorial hover:bg-burgundy-deep hover:tracking-[0.2em] sm:inline-block"
+            className="hidden whitespace-nowrap bg-burgundy px-6 py-3.5 font-text text-[0.7rem] font-medium uppercase tracking-[0.16em] text-paper-light transition-all duration-300 ease-editorial hover:bg-burgundy-deep hover:tracking-[0.2em] sm:inline-block"
           >
             Start your book
           </Link>
@@ -117,7 +117,7 @@ export default function Header() {
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
             aria-controls="mobile-nav"
-            className="flex h-11 w-11 items-center justify-center lg:hidden"
+            className="flex h-11 w-11 items-center justify-center min-[1140px]:hidden"
           >
             <span className="sr-only">{open ? 'Close menu' : 'Open menu'}</span>
             <span className="relative block h-3 w-6">
@@ -140,7 +140,7 @@ export default function Header() {
       <div
         id="mobile-nav"
         hidden={!open}
-        className="fixed inset-x-0 bottom-0 top-[4.75rem] z-40 overflow-y-auto bg-paper px-6 pb-12 pt-6 lg:hidden"
+        className="fixed inset-x-0 bottom-0 top-[4.75rem] z-40 overflow-y-auto bg-paper px-6 pb-12 pt-6 min-[1140px]:hidden"
       >
         <nav aria-label="Primary mobile">
           <ul>

@@ -28,7 +28,7 @@ export default function CTASection({
       <Container>
         <div className="grid items-center gap-16 lg:grid-cols-[1fr_auto] lg:gap-24">
           <Reveal>
-            <p className="eyebrow text-paper/50">{eyebrow}</p>
+            {eyebrow && <p className="eyebrow text-paper/50">{eyebrow}</p>}
             <h2 className="mt-7 max-w-2xl font-display text-display-lg">{title}</h2>
             <p className="mt-7 max-w-measure text-lede text-paper/75">{body}</p>
             <div className="mt-11">
