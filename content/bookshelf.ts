@@ -79,7 +79,12 @@ export const bookshelf = shelf.filter(
 );
 
 /** Reviews from authors, in their own words. Only add text the author has written or approved. */
-export type AuthorReview = { paragraphs: string[]; name: string; book: string };
+export type AuthorReview = {
+  paragraphs: string[];
+  name: string;
+  /** Set for a published author; leave out when someone else wrote the review. */
+  book?: string;
+};
 
 export const authorReviews: AuthorReview[] = [
   {
@@ -90,6 +95,12 @@ export const authorReviews: AuthorReview[] = [
       'What I appreciated most was that Sheeba understood the central theme of my book and helped me improve the storytelling without compromising my original voice. Her constructive feedback, attention to detail, patience and professional guidance gave me greater confidence as an author.',
       'Her support continued even after publication, which I truly appreciate.',
       'I would happily recommend Aster House to aspiring authors looking for thoughtful and professional editorial guidance.',
+    ],
+  },
+  {
+    name: 'Family of the author, La Admisión',
+    paragraphs: [
+      'Sheeba was extremely helpful through the entire process: the editing, the print edition and every step of KDP. She is a very talented editor, and I can’t recommend her highly enough.',
     ],
   },
 ];

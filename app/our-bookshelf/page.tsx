@@ -96,9 +96,11 @@ export default function OurBookshelfPage() {
                     </blockquote>
                     <figcaption className="self-end border-t border-ink/20 pt-6">
                       <span className="block font-display text-[1.5rem] text-ink">{r.name}</span>
-                      <span className="mt-2 block font-text text-body text-ink-soft">
-                        Author of <cite>{r.book}</cite>
-                      </span>
+                      {r.book && (
+                        <span className="mt-2 block font-text text-body text-ink-soft">
+                          Author of <cite>{r.book}</cite>
+                        </span>
+                      )}
                     </figcaption>
                   </figure>
                 </Reveal>
