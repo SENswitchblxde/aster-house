@@ -6,7 +6,7 @@ import Button from '@/components/Button';
 import SectionHeading from '@/components/SectionHeading';
 import ServiceBlock from '@/components/ServiceBlock';
 import ProcessStep from '@/components/ProcessStep';
-import BookStack from '@/components/BookStack';
+import HeroShelf from '@/components/HeroShelf';
 import BookCover from '@/components/BookCover';
 import BookCard from '@/components/BookCard';
 import PricingBlock from '@/components/PricingBlock';
@@ -15,12 +15,15 @@ import CTASection from '@/components/CTASection';
 import { services, bookTypes, beliefs, editorialServices, bespokeServices } from '@/content/services';
 import { publishingProcess } from '@/content/process';
 import { pricing } from '@/content/pricing';
-import { booksBySlugs, books } from '@/content/books';
+import { booksBySlugs, bookBySlug, books } from '@/content/books';
+import { bookshelf } from '@/content/bookshelf';
 import { getAllArticles } from '@/lib/journal';
 import { site } from '@/content/site';
 
 export default function HomePage() {
-  const heroBooks = booksBySlugs(['nanis-red-trunk', 'nine-monsoons', 'small-hours']);
+  const heroBooks = ['why-everything-feels-hard', 'la-admision', 'relative-truths'].flatMap(
+    (slug) => bookshelf.filter((b) => b.slug === slug),
+  );
   const ghostBooks = booksBySlugs(['the-founders-notebook', 'a-life-in-letters', 'beyond-the-brief']);
   const shelf = booksBySlugs([
     'nine-monsoons',
@@ -59,9 +62,14 @@ export default function HomePage() {
             </Reveal>
 
             <Reveal delay={150} className="lg:pl-6">
-              <BookStack books={heroBooks} />
+              <HeroShelf published={heroBooks} sample={bookBySlug('nanis-red-trunk')!} />
               <p className="mt-12 text-center font-text text-[0.72rem] uppercase tracking-[0.2em] text-ink-faint">
-                Sample editions &mdash; designed in-house
+                <Link href="/our-bookshelf" className="link-draw text-burgundy">
+                  Books we&rsquo;ve helped make
+                </Link>
+                <span className="mt-2 block">
+                  With Nani&rsquo;s Red Trunk, a sample edition
+                </span>
               </p>
             </Reveal>
           </div>

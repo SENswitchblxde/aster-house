@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 
 import Container from '@/components/Container';
 import Reveal from '@/components/Reveal';
@@ -23,18 +24,20 @@ export default function BooksPage() {
       <section className="border-b border-ink/12 pb-16 pt-12 sm:pb-20 sm:pt-20">
         <Container wide>
           <Reveal>
-            <p className="eyebrow text-burgundy">The list</p>
+            <p className="eyebrow text-burgundy">Designed in-house</p>
             <h1 className="mt-8 max-w-4xl font-display text-display-lg text-ink">
-              Coming from Aster House Books.
+              Sample Editions
             </h1>
             <p className="mt-9 max-w-measure text-lede text-ink-soft">
-              Books in the making, across genres and disciplines. Some begin with a finished
-              manuscript; others with an idea, a conversation or a story waiting to be told.
+              These aren&rsquo;t published books. We designed them to show how we approach covers,
+              typography and page layout across different genres.
             </p>
             <p className="mt-6 max-w-measure font-text text-body text-ink-soft">
-              Fiction, memoir, business, ideas, illustrated books and more. Each one is shaped with
-              care, from the words on the page to the book in your hands. These sample editions
-              offer a glimpse of what Aster House Books is about. More books are on their way.
+              For published titles, visit{' '}
+              <Link href="/our-bookshelf" className="link-draw text-burgundy">
+                Our Bookshelf
+              </Link>
+              .
             </p>
           </Reveal>
         </Container>
@@ -44,9 +47,6 @@ export default function BooksPage() {
         <Container wide>
           <Reveal>
             <div className="flex items-center gap-4 border-b border-ink/15 pb-5">
-              <span className="bg-burgundy px-3 py-1.5 font-text text-[0.65rem] font-medium uppercase tracking-[0.18em] text-paper-light">
-                Sample editions
-              </span>
               <span className="font-text text-sm text-ink-faint">
                 {books.length} sample editions
               </span>
