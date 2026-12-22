@@ -31,6 +31,12 @@ const shelf: ShelfBook[] = [
     author: 'K. Greene',
     description:
       'You answer the emails, attend the meetings, remember the birthdays. So why does starting anything feel impossible? Counsellor K. Greene traces how modern life wears down our capacity to choose, from endless stimulation to crowded loneliness, and offers small, honest experiments for getting a little of your say back.',
+    cover: {
+      src: '/bookshelf/why-everything-feels-hard.webp',
+      width: 1200,
+      height: 1920,
+      alt: 'Cover of Why Everything Feels Hard by K. Greene: large black type on cream, with the word Hard in red.',
+    },
   },
   {
     slug: 'la-admision',
@@ -51,6 +57,12 @@ const shelf: ShelfBook[] = [
     author: 'EPK Sandeep',
     description:
       'Forty-one relatives share the family WhatsApp group, yet hardly anyone calls. With an overseas posting weeks away, the narrator goes home for Sankranti with three rules and a bet to win: one real conversation with every relative he has drifted from. A short, warm story about joint families, festivals and phones.',
+    cover: {
+      src: '/bookshelf/relative-truths.webp',
+      width: 1200,
+      height: 1920,
+      alt: 'Cover of Relative Truths by EPK Sandeep: on a mustard background, a hand reaches for slippers under a woven cot.',
+    },
   },
 ];
 
