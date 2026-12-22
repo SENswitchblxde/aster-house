@@ -11,7 +11,7 @@ export const nav = [
   { label: 'Publish', href: '/publish' },
   { label: 'Ghostwriting', href: '/ghostwriting' },
   { label: 'Editorial', href: '/editorial' },
-  { label: 'Books', href: '/books' },
+  { label: 'Sample Editions', href: '/books' },
   { label: 'Our Bookshelf', href: '/our-bookshelf' },
   { label: 'Journal', href: '/journal' },
   { label: 'About', href: '/about' },
@@ -25,7 +25,7 @@ export const footerNav = {
     { label: 'Book Production', href: '/create' },
   ],
   house: [
-    { label: 'Books', href: '/books' },
+    { label: 'Sample Editions', href: '/books' },
     { label: 'Our Bookshelf', href: '/our-bookshelf' },
     { label: 'Journal', href: '/journal' },
     { label: 'About', href: '/about' },

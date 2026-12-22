@@ -48,7 +48,7 @@ export default function BooksPage() {
                 Sample editions
               </span>
               <span className="font-text text-sm text-ink-faint">
-                {books.length} specimens &mdash; no titles published yet
+                {books.length} sample editions
               </span>
             </div>
           </Reveal>
@@ -72,7 +72,7 @@ export default function BooksPage() {
       <CTASection
         eyebrow="The list"
         title="The next one could be yours."
-        body="We are reading manuscripts and taking commissions for our first list. Tell us what you have."
+        body="We are reading manuscripts and taking commissions for our list. Tell us what you have."
         bookSlug="nine-monsoons"
       />
     </>

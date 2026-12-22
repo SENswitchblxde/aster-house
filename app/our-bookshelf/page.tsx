@@ -4,7 +4,8 @@ import Reveal from '@/components/Reveal';
 import PageHero from '@/components/PageHero';
 import ShelfEntry from '@/components/ShelfEntry';
 import CTASection from '@/components/CTASection';
-import { bookshelf } from '@/content/bookshelf';
+import SectionHeading from '@/components/SectionHeading';
+import { bookshelf, type ShelfBook } from '@/content/bookshelf';
 
 export const metadata: Metadata = {
   title: 'Our Bookshelf: books we’ve helped make',
@@ -13,7 +14,25 @@ export const metadata: Metadata = {
   alternates: { canonical: '/our-bookshelf' },
 };
 
+function Shelf({ books }: { books: ShelfBook[] }) {
+  return (
+    <div className="grid gap-x-20 gap-y-20 sm:gap-y-28 lg:grid-cols-2 xl:gap-x-28">
+      {books.map((book, i) => {
+        /* An odd book out takes the full row instead of leaving a gap. */
+        const wide = i === books.length - 1 && i % 2 === 0;
+        return (
+          <Reveal key={book.slug} delay={(i % 2) * 90} className={wide ? 'lg:col-span-2' : ''}>
+            <ShelfEntry book={book} wide={wide} />
+          </Reveal>
+        );
+      })}
+    </div>
+  );
+}
+
 export default function OurBookshelfPage() {
+  const ours = bookshelf.filter((b) => b.imprint);
+
   return (
     <>
       <PageHero
@@ -41,19 +60,22 @@ export default function OurBookshelfPage() {
 
       <section className="py-20 sm:py-28">
         <Container>
-          <div className="grid gap-x-20 gap-y-20 sm:gap-y-28 lg:grid-cols-2 xl:gap-x-28">
-            {bookshelf.map((book, i) => {
-              /* An odd book out takes the full row instead of leaving a gap. */
-              const wide = i === bookshelf.length - 1 && i % 2 === 0;
-              return (
-                <Reveal key={book.slug} delay={(i % 2) * 90} className={wide ? 'lg:col-span-2' : ''}>
-                  <ShelfEntry book={book} wide={wide} />
-                </Reveal>
-              );
-            })}
-          </div>
+          <Shelf books={bookshelf.filter((b) => !b.imprint)} />
         </Container>
       </section>
+
+      {ours.length > 0 && (
+        <section className="border-t border-ink/12 py-20 sm:py-28">
+          <Container>
+            <SectionHeading
+              title="Our Books"
+              lede={<p>Published under the Aster House Books imprint.</p>}
+              className="mb-14 sm:mb-20"
+            />
+            <Shelf books={ours} />
+          </Container>
+        </section>
+      )}
 
       <CTASection
         eyebrow=""

@@ -22,11 +22,15 @@ export type ShelfBook = {
   cover?: { src: string; width: number; height: number; alt: string };
   /** Purchase page. Opens in a new tab. */
   buyUrl?: string;
+  /** Published under our own imprint: listed in the "Our Books" section. */
+  imprint?: boolean;
 };
 
 const shelf: ShelfBook[] = [
   {
     slug: 'why-everything-feels-hard',
+    imprint: true,
+    buyUrl: 'https://www.amazon.in/dp/B0HX2ZDPQ6',
     title: 'Why Everything Feels Hard',
     author: 'K. Greene',
     description:
@@ -40,6 +44,7 @@ const shelf: ShelfBook[] = [
   },
   {
     slug: 'la-admision',
+    buyUrl: 'https://www.amazon.in/dp/B0HV4XGCNC',
     title: 'La Admisión',
     author: 'Reyansh Padmapati',
     description:
@@ -53,6 +58,7 @@ const shelf: ShelfBook[] = [
   },
   {
     slug: 'relative-truths',
+    buyUrl: 'https://www.amazon.in/dp/B0HWPVNKVH',
     title: 'Relative Truths',
     author: 'EPK Sandeep',
     description:

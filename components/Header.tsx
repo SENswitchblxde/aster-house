@@ -81,7 +81,7 @@ export default function Header() {
           <Wordmark className="text-[1.02rem] sm:text-[1.15rem]" />
         </Link>
 
-        <nav aria-label="Primary" className="hidden items-center gap-6 min-[1140px]:flex xl:gap-9">
+        <nav aria-label="Primary" className="hidden items-center gap-6 min-[1200px]:flex xl:gap-9">
           {nav.map((item) => (
             <Link
               key={item.href}
@@ -117,7 +117,7 @@ export default function Header() {
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
             aria-controls="mobile-nav"
-            className="flex h-11 w-11 items-center justify-center min-[1140px]:hidden"
+            className="flex h-11 w-11 items-center justify-center min-[1200px]:hidden"
           >
             <span className="sr-only">{open ? 'Close menu' : 'Open menu'}</span>
             <span className="relative block h-3 w-6">
@@ -140,7 +140,7 @@ export default function Header() {
       <div
         id="mobile-nav"
         hidden={!open}
-        className="fixed inset-x-0 bottom-0 top-[4.75rem] z-40 overflow-y-auto bg-paper px-6 pb-12 pt-6 min-[1140px]:hidden"
+        className="fixed inset-x-0 bottom-0 top-[4.75rem] z-40 overflow-y-auto bg-paper px-6 pb-12 pt-6 min-[1200px]:hidden"
       >
         <nav aria-label="Primary mobile">
           <ul>
